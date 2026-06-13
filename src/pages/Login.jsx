@@ -1,62 +1,78 @@
-import React from 'react'
-import '../styles/login.css'
-import Helmet from '../components/helmet/Helmet'
-import { Container, Row, Col, Form, FormGroup } from 'reactstrap'
-import { Link } from 'react-router-dom'
-import { useState } from 'react'
-import { signInWithEmailAndPassword } from 'firebase/auth'
-import { auth } from '../firebase.config'
-import { toast } from 'react-toastify'
-import { useNavigate } from 'react-router-dom'
+import React, { useState } from 'react';
+import '../styles/login.css';
+import Helmet from '../components/helmet/Helmet';
+import { Container, Row, Col, Form, FormGroup } from 'reactstrap';
+import { Link, useNavigate } from 'react-router-dom';
+import { signInWithEmailAndPassword } from 'firebase/auth';
+import { auth } from '../firebase.config';
+import { toast } from 'react-toastify';
 
 const Login = () => {
-  const [loading, setloading] = useState(false);
+  const [loading, setLoading] = useState(false);
   const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('')
+  const [password, setPassword] = useState('');
   const navigate = useNavigate();
+
   const signIn = async (e) => {
     e.preventDefault();
-    setloading(true);
+    setLoading(true);
     try {
-      const userCredential = await signInWithEmailAndPassword(auth, email, password);
-      const user = userCredential.user;
-
-      console.log(user);
-
-      
-      setloading(false);
+      await signInWithEmailAndPassword(auth, email, password);
+      setLoading(false);
       toast.success('Logged in Successfully!');
-      navigate('/Checkout');
+      navigate('/checkout'); // fixed: was '/Checkout' (wrong case, 404)
     } catch (error) {
-      setloading(false);
-      toast.error("Please check Email-ID and Password");
+      setLoading(false);
+      toast.error('Please check your Email and Password');
     }
-  }
-  return <Helmet title='login'>
-    <section>
-      <Container>
-        <Row>
+  };
 
-          {loading ? <Col className='text-center' lg='12'><h5 className='fw-bold'>Loading.....</h5>
-          </Col> : <Col lg='6' className='m-auto text-center '>
-            <h3 className='fw-bold mb-4'>Login</h3>
-            <Form className='auth_form' onSubmit={signIn}>
-              <FormGroup className='form_group'>
-                <input type="email" placeholder='Enter Your Email' value={email} onChange={(e) => setEmail(e.target.value)} />
-              </FormGroup>
-              <FormGroup className='form_group'>
-                <input type="password" placeholder='Enter Your Password' value={password} onChange={(e) => setPassword(e.target.value)} />
-              </FormGroup>
-              <button type='submit' className='buy_btn auth_btn'>Login</button>
-              <p>Don't have an Account? <Link to='/Signup'> Create an Account</Link> </p>
-            </Form>
-          </Col>
-          }
-        </Row>
-      </Container>
-    </section>
-  </Helmet>
+  return (
+    <Helmet title="Login">
+      <section>
+        <Container>
+          <Row>
+            {loading ? (
+              <Col className="text-center" lg="12">
+                <h5 className="fw-bold">Loading.....</h5>
+              </Col>
+            ) : (
+              <Col lg="6" className="m-auto text-center">
+                <h3 className="fw-bold mb-4">Login</h3>
+                <Form className="auth_form" onSubmit={signIn}>
+                  <FormGroup className="form_group">
+                    <input
+                      type="email"
+                      placeholder="Enter Your Email"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      required
+                    />
+                  </FormGroup>
+                  <FormGroup className="form_group">
+                    <input
+                      type="password"
+                      placeholder="Enter Your Password"
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      required
+                    />
+                  </FormGroup>
+                  <button type="submit" className="buy_btn auth_btn">
+                    Login
+                  </button>
+                  <p>
+                    Don't have an Account?{' '}
+                    <Link to="/signup">Create an Account</Link>
+                  </p>
+                </Form>
+              </Col>
+            )}
+          </Row>
+        </Container>
+      </section>
+    </Helmet>
+  );
+};
 
-}
-
-export default Login
+export default Login;

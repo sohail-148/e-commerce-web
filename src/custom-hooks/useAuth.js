@@ -1,45 +1,18 @@
-import{useEffect, useState} from 'react'
-import { onAuthStateChanged } from 'firebase/auth'
-import { auth } from '../firebase.config'
+import { useEffect, useState } from 'react';
+import { onAuthStateChanged } from 'firebase/auth';
+import { auth } from '../firebase.config';
+
 const useAuth = () => {
-    const [currentUser,setCurrentUser]=useState({});
-    useEffect (()=>{
-        onAuthStateChanged(auth,(user)=>{
-            if(user){
-                setCurrentUser(user);
-            }
-            else{
-                setCurrentUser(null);
-            }
-        });
+  const [currentUser, setCurrentUser] = useState(null);
+
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (user) => {
+      setCurrentUser(user || null);
     });
-  return {currentUser,}
-}
+    return () => unsubscribe(); // cleanup on unmount
+  }, []); // empty array — subscribe once only
+
+  return { currentUser };
+};
 
 export default useAuth;
-
-// import React, { useEffect, useState } from 'react';
-// import { onAuthStateChanged } from 'firebase/auth';
-// import { auth } from '../firebase.config';
-
-// const useAuth = () => {
-//     const [currentUser, setCurrentUser] = useState(null); // Initialize with null
-
-//     useEffect(() => {
-//         // Listen for authentication state changes
-//         const unsubscribe = onAuthStateChanged(auth, (user) => {
-//             if (user) {
-//                 setCurrentUser(user); // Set user when logged in
-//             } else {
-//                 setCurrentUser(null); // Set to null when no user is logged in
-//             }
-//         });
-
-//         // Cleanup the listener when the component unmounts
-//         return () => unsubscribe();
-//     }, []); // Empty dependency array to run only once on mount
-
-//     return { currentUser };
-// };
-
-// export default useAuth;

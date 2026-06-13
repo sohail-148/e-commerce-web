@@ -47,7 +47,7 @@ const ProductCard = ({ item }) => {
                             ₹ {item.price}
                         </span> </Link>
                         <motion.span onClick={addToCart} whileTap={{ scale: 1.2 }}>
-                            <i class="ri-add-line"></i>
+                            <i className="ri-add-line"></i>
                         </motion.span>
                     </div>
                 </div>
