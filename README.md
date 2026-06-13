@@ -1,70 +1,137 @@
-# Getting Started with Create React App
+# 🛒 E-Commerce Web App
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A full-featured e-commerce web application built with React, Redux Toolkit, Firebase, and Bootstrap. It supports product browsing, cart management, user authentication, and an admin dashboard for managing products and users.
 
-## Available Scripts
+---
 
-In the project directory, you can run:
+## 🚀 Live Demo
 
-### `npm start`
+> Coming soon / deploy to Firebase Hosting or Vercel
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+---
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## ✨ Features
 
-### `npm test`
+### Customer-Facing
+- **Home** — Hero section, featured products, promotional countdown timer
+- **Shop** — Browse all products with category filtering
+- **Product Details** — Detailed view with add-to-cart functionality
+- **Cart** — View, update quantities, and remove items
+- **Checkout** — Place orders (protected, login required)
+- **Authentication** — Sign up and log in via Firebase Auth
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### Admin Panel (protected routes)
+- **Dashboard** — Overview of store stats
+- **All Products** — View and manage existing products
+- **Add Product** — Upload new products with images (Firebase Storage)
+- **Users** — View registered users
 
-### `npm run build`
+---
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## 🛠 Tech Stack
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+| Layer        | Technology                          |
+|--------------|-------------------------------------|
+| UI           | React 18, Bootstrap 5, Reactstrap   |
+| Routing      | React Router DOM v6                 |
+| State        | Redux Toolkit + React-Redux         |
+| Backend/DB   | Firebase Firestore                  |
+| Auth         | Firebase Authentication             |
+| Storage      | Firebase Storage                    |
+| Animations   | Framer Motion                       |
+| Notifications| React Toastify                      |
+| Icons        | Remix Icon                          |
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+---
 
-### `npm run eject`
+## 📁 Project Structure
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+```
+src/
+├── admin/          # Admin panel pages (Dashboard, AddProducts, AllProducts, User)
+├── assets/         # Static images and mock data
+├── components/
+│   ├── header/     # Site header & navigation
+│   ├── footer/     # Site footer
+│   ├── layout/     # Layout wrapper
+│   ├── helmet/     # Page title helper
+│   └── ui/         # Reusable UI components (ProductCard, Clock, etc.)
+├── custom-hooks/   # useAuth, useGetData
+├── pages/          # Route-level pages (Home, Shop, Cart, Checkout, Login, Signup)
+├── redux/          # Redux store and slices (cartSlice)
+├── routers/        # App router and ProtectedRoute
+├── services/       # Services/Features section component
+├── styles/         # Page-level CSS files
+└── firebase.config.js  # Firebase initialization
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+---
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## ⚙️ Getting Started
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### Prerequisites
+- Node.js v16+
+- npm v8+
+- A Firebase project ([create one here](https://console.firebase.google.com/))
 
-## Learn More
+### Installation
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+```bash
+git clone https://github.com/sohail-148/e-commerce-web.git
+cd e-commerce-web
+npm install
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### Firebase Setup
 
-### Code Splitting
+1. Create a Firebase project and enable **Authentication** (Email/Password), **Firestore**, and **Storage**.
+2. Copy your Firebase config and update `src/firebase.config.js`:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+```js
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_AUTH_DOMAIN",
+  projectId: "YOUR_PROJECT_ID",
+  storageBucket: "YOUR_STORAGE_BUCKET",
+  messagingSenderId: "YOUR_SENDER_ID",
+  appId: "YOUR_APP_ID"
+};
+```
 
-### Analyzing the Bundle Size
+### Running the App
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+```bash
+npm start
+```
 
-### Making a Progressive Web App
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+---
 
-### Advanced Configuration
+## 📦 Available Scripts
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+| Command         | Description                          |
+|-----------------|--------------------------------------|
+| `npm start`     | Start development server             |
+| `npm run build` | Build for production                 |
+| `npm test`      | Run tests in watch mode              |
+| `npm run eject` | Eject CRA configuration (one-way)    |
 
-### Deployment
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+## 🔐 Environment Note
 
-### `npm run build` fails to minify
+The `firebase.config.js` file contains Firebase credentials. For production, move these to environment variables:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+```bash
+# .env
+REACT_APP_FIREBASE_API_KEY=your_key
+REACT_APP_FIREBASE_AUTH_DOMAIN=your_domain
+# ...etc
+```
+
+---
+
+## 📄 License
+
+This project is open source and available under the [MIT License](LICENSE).
