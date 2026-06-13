@@ -1,0 +1,46 @@
+.footer {
+    padding-top: 60px;
+    padding-bottom: 30px;
+    background: var(--primary-color);
+}
+
+.footer h1 {
+    color: white;
+}
+
+.footer h4 {
+    color: #fff;
+}
+
+.footer img {
+    background-color: #fff;
+}
+
+.logolink {
+    text-decoration: none;
+}
+
+.footer_text {
+    line-height: 30px;
+    color: white;
+    font-weight: 600;
+
+}
+
+.phone i {
+    background: white;
+}
+
+.footer_quicklinks ul li {
+    background: transparent !important;
+
+}
+
+.footer_quicklinks ul li a {
+    text-decoration: none;
+}
+
+.footer_copyright {
+    font-weight: 600;
+    color: var(--card-bg-04);
+}

@@ -1,0 +1,40 @@
+.product_info h3 {
+    font-size: 1.2em;
+    color: var(--primary-color);
+    font-weight: 600;
+    margin-top: 15px;
+}
+
+.product_info span {
+    font-size: 1rem;
+
+}
+
+.product_card-bottom .price {
+    color: var(--primary-color);
+    font-size: 1.3rem;
+    font-weight: 600;
+
+}
+
+.product_card-bottom span i{
+    font-size: 1.2rem;
+    padding: 5px;
+    background: var(--primary-color);
+    color: white;
+    border-radius: 50px;
+    cursor: pointer;
+}
+
+.product_item {
+    cursor: pointer;
+    margin-bottom: 10px;
+}
+
+.product_item a {
+    text-decoration: none;
+    color: var(--primary-color);
+
+}
+
+
